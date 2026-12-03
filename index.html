@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plapperfreund</title>
+<meta name="theme-color" content="#8fd8ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plapperfreund">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, verspielt, für Kinder 4–10 – große Flächen, runde Formen, viel Licht
+   IDEA: eine Bilderbuch-Bühne am Morgenhimmel, auf der das selbstgebastelte Tier lebt
+   PICTURE: das Maskottchen selbst, groß, atmend, blinzelnd, schaut dem Finger nach
+   COLOUR and TYPE: Himmelblau + Pfirsich-Sonne, Wiesengrün, Himbeer-Akzent; nachts Tintenblau mit Sternen; Baloo 2
+   LAYOUT: Bühne oben (Handy) bzw. links (breit), darunter Basteln/Reden als zwei Reiter */
+:root{color-scheme:light dark;--sky1:light-dark(#8fd8ff,#0f1640);--sky2:light-dark(#ffe1c4,#2a2766);--hill:light-dark(#7fd67a,#1f5a4a);--hill2:light-dark(#5cc463,#174538);--bg:light-dark(#fff8ef,#141633);--card:light-dark(#ffffff,#1f2250);--ink:light-dark(#2b2140,#f4efff);--soft:light-dark(#6b5f85,#b9b3dc);--line:light-dark(#efe4d6,#34386e);--acc:#ff4f8b;--acc2:light-dark(#ffcf33,#ffd95a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Baloo 2",ui-rounded,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.app{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding:24px}.stage{border-radius:32px;position:sticky;top:24px;height:calc(100vh - 48px)!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.stage{position:relative;height:clamp(400px,56vh,620px);overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 78%);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sun{position:absolute;right:9%;top:9%;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 40% 40%,light-dark(#fff6c2,#fffbe8),light-dark(#ffc94a,#e9e3c4));box-shadow:0 0 0 14px light-dark(#ffe9a855,#ffffff10),0 0 60px light-dark(#ffcf5a,#c8c2ff66)}
+.cloud{position:absolute;height:34px;border-radius:40px;background:light-dark(#ffffffe6,#ffffff22);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:44px;height:44px;left:16px;top:-22px}.cloud::after{width:30px;height:30px;left:50px;top:-14px}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:light-dark(0,1);animation:tw 2.6s ease-in-out infinite}
+:root:not([data-theme=dark]) .star{opacity:0}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .star{opacity:0}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .star{opacity:1}}
+:root[data-theme=dark] .star{opacity:1}
+@keyframes tw{50%{transform:scale(.3);opacity:.3}}
+.hills{position:absolute;left:0;right:0;bottom:0;height:30%}
+.hills svg{width:100%;height:100%;display:block}
+.title{position:absolute;left:16px;top:12px;right:120px;margin:0;font-size:clamp(22px,4.4vw,34px);font-weight:800;line-height:1.05;color:light-dark(#20345e,#fff);text-wrap:balance}
+.title small{display:block;font-size:14px;font-weight:700;opacity:.75}
+#mas{position:absolute;left:50%;bottom:7%;width:min(66%,360px);aspect-ratio:1;transform:translateX(-50%);cursor:pointer}
+#mas svg{width:100%;height:100%;overflow:visible;display:block}
+.bubble{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(7% + min(66%,360px) * .98);width:min(88%,420px);background:#fff;color:#2b2140;border-radius:24px;padding:12px 18px;font-size:18px;line-height:1.35;font-weight:700;box-shadow:0 10px 30px #2b214033;max-height:30%;overflow:auto;transition:opacity .3s,transform .3s}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#fff}
+.bubble.hide{opacity:0;transform:translateX(-50%) translateY(10px) scale(.95);pointer-events:none}
+.dots span{display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:#ff4f8b;animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-7px)}}
+.spark{position:absolute;width:22px;height:22px;pointer-events:none;animation:fly .9s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.4) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(200deg);opacity:0}}
+/* Maskottchen-Animationen */
+.m-all{transform-box:fill-box;transform-origin:50% 100%}
+.bod{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-7px) scale(1.015,.99)}}
+.shadow{animation:sh 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sh{50%{transform:scale(.88);opacity:.12}}
+.eyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+.pup{transform:translate(var(--px,0px),var(--py,0px));transition:transform .15s}
+.armR{animation:wave 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 15%}
+.armL{animation:wave2 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:80% 15%}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-28deg)}80%{transform:rotate(-8deg)}}
+@keyframes wave2{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+.wig{animation:wig 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wig{50%{transform:rotate(6deg)}}
+.talkm{display:none}
+.talking .mouth{display:none}.talking .talkm{display:inline;animation:talk .16s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{from{transform:scaleY(.25) scaleX(1.1)}to{transform:scaleY(1) scaleX(.9)}}
+.talking .bod{animation-duration:1.2s}
+.jump .m-all{animation:jump .8s cubic-bezier(.3,.7,.4,1)}
+@keyframes jump{0%{transform:scale(1)}15%{transform:scale(1.15,.82)}45%{transform:translateY(-22%) scale(.92,1.1) rotate(-4deg)}70%{transform:translateY(0) scale(1.1,.9)}85%{transform:scale(.97,1.04)}100%{transform:scale(1)}}
+.wheel{transform-box:fill-box;transform-origin:center}
+.driving .wheel{animation:spin .45s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.driving .bod{animation:rumble .25s ease-in-out infinite}
+@keyframes rumble{50%{transform:translateY(-3px)}}
+#mas.driving{animation:drive 3.6s ease-in-out}
+@keyframes drive{0%{transform:translateX(-50%)}8%{transform:translateX(-56%)}45%{transform:translateX(160%)}46%{transform:translateX(-260%)}100%{transform:translateX(-50%)}}
+.go{position:absolute;right:14px;top:14px;z-index:2;border:0;border-radius:999px;min-height:50px;padding:6px 20px;font-size:18px;font-weight:800;background:#ffcf33;color:#3b2a00;box-shadow:0 4px 0 #d9a400}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #d9a400}
+.go[hidden]{display:none}
+.puff{position:absolute;width:26px;height:26px;border-radius:50%;background:#ffffffcc;pointer-events:none;animation:puff .9s ease-out forwards}
+@keyframes puff{to{transform:translate(-50px,-30px) scale(2);opacity:0}}
+.pop .m-all{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+</style>
+<section class="stage" id="stage" aria-label="Bühne mit deinem Maskottchen">
+  <div class="sun"></div>
+  <div id="sky"></div>
+  <h1 class="title" id="title">Plapperfreund<small>Bastel dir einen Freund, der mit dir spricht</small></h1>
+  <div class="hills"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 60 Q80 10 170 50 T400 40 V120 H0Z" fill="var(--hill2)"/><path d="M0 85 Q110 40 220 80 T400 70 V120 H0Z" fill="var(--hill)"/></svg></div>
+  <div class="bubble hide" id="bubble" aria-live="polite"></div>
+  <div id="mas" role="button" tabindex="0" aria-label="Maskottchen antippen"></div>
+  <button class="go" id="go" hidden>Losfahren!</button>
+</section>
+
+<style>
+.side{padding:16px max(4vw,14px) 40px}
+@media(min-width:900px){.side{padding:0}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--line);padding:6px;border-radius:22px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;border-radius:17px;min-height:52px;font-size:20px;font-weight:800;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 3px 10px #2b214022}
+.panel[hidden]{display:none}
+.grp{margin-bottom:20px}
+.grp h2{font-size:19px;font-weight:800;margin:0 0 8px;line-height:1.2}
+.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.opt{flex:none;scroll-snap-align:start;width:96px;border:3px solid transparent;background:var(--card);border-radius:22px;padding:6px 4px 4px;text-align:center;font-size:14px;font-weight:700;box-shadow:0 2px 8px #2b214014;transition:transform .15s}
+.opt:active{transform:scale(.94)}
+.opt svg{width:76px;height:76px;display:block;margin:0 auto}
+.opt[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff0f5,#3a2550)}
+.sw{flex:none;scroll-snap-align:start;width:54px;height:54px;border-radius:50%;border:4px solid var(--card);box-shadow:0 0 0 2px var(--line);transition:transform .15s}
+.sw[aria-pressed=true]{box-shadow:0 0 0 4px var(--acc);transform:scale(1.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;background:var(--card);border-radius:999px;min-height:46px;padding:6px 18px;font-weight:700;font-size:16px;box-shadow:0 2px 8px #2b214014}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff}
+.name{width:100%;min-height:56px;border-radius:18px;border:3px solid var(--line);background:var(--card);padding:8px 16px;font-size:22px;font-weight:800}
+.name:focus{border-color:var(--acc);outline:0}
+.big{border:0;border-radius:20px;min-height:56px;padding:8px 22px;font-size:19px;font-weight:800;background:var(--acc);color:#fff;box-shadow:0 5px 0 #c92a63}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #c92a63}
+.big.alt{background:var(--acc2);color:#3b2a00;box-shadow:0 5px 0 light-dark(#d9a400,#b89520)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+</style>
+<div class="side">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tB" aria-selected="true" aria-controls="pB">Basteln</button>
+    <button role="tab" id="tR" aria-selected="false" aria-controls="pR">Reden</button>
+  </div>
+
+  <div class="panel" id="pB" role="tabpanel" aria-labelledby="tB">
+    <div class="grp"><h2><label for="nm">Wie heißt dein Maskottchen?</label></h2><input id="nm" class="name" maxlength="18" autocomplete="off"></div>
+    <div class="grp"><h2>Tier</h2><div class="row" id="gShape"></div></div>
+    <div class="grp"><h2>Farbe</h2><div class="row" id="gColor"></div></div>
+    <div class="grp"><h2>Augen</h2><div class="row" id="gEyes"></div></div>
+    <div class="grp"><h2>Mund</h2><div class="row" id="gMouth"></div></div>
+    <div class="grp"><h2>Schmuck</h2><div class="row" id="gAcc"></div></div>
+    <div class="grp"><h2>Auto</h2><div class="row" id="gCar"></div></div>
+    <div class="grp"><h2>Fell</h2><div class="row" id="gPat"></div></div>
+    <div class="grp"><h2>Wie ist es so?</h2><div class="chips" id="gPers"></div></div>
+    <div class="grp"><h2>Stimme</h2><div class="chips" id="gVoice"></div></div>
+    <div class="acts"><button class="big alt" id="rnd">Überrasch mich!</button><button class="big" id="hello">Sag Hallo</button></div>
+  </div>
+
+<style>
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.quick .chip{flex:none;scroll-snap-align:start}
+.log{display:flex;flex-direction:column;gap:10px;min-height:120px;max-height:46vh;overflow:auto;padding:8px 2px;margin:6px 0 12px}
+.msg{max-width:85%;padding:10px 16px;border-radius:20px;font-size:17px;line-height:1.4;font-weight:600;white-space:pre-wrap}
+.msg.k{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+.msg.m{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px;box-shadow:0 2px 8px #2b214014}
+.empty{color:var(--soft);text-align:center;padding:24px 8px;font-size:16px}
+.ask{display:flex;gap:8px;align-items:center}
+.ask input{flex:1;min-height:58px;border-radius:20px;border:3px solid var(--line);background:var(--card);padding:8px 16px;font-size:18px;font-weight:600}
+.ask input:focus{border-color:var(--acc);outline:0}
+.rb{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #c92a63}
+.rb svg{width:28px;height:28px}
+.rb.mic{background:var(--acc2);color:#3b2a00;box-shadow:0 4px 0 light-dark(#d9a400,#b89520)}
+.rb.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #ffcf3355,0 4px 0 #d9a400}}
+.rb[hidden]{display:none}
+</style>
+  <div class="panel" id="pR" role="tabpanel" aria-labelledby="tR" hidden>
+    <div class="quick" id="quick"></div>
+    <div class="log" id="log"><div class="empty" id="empty">Frag mich etwas! Tipp auf eine Idee oben oder schreib selbst.</div></div>
+    <form class="ask" id="askF">
+      <button type="button" class="rb mic" id="mic" hidden aria-label="Sprechen"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 17.5V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <input id="q" placeholder="Deine Frage…" autocomplete="off" maxlength="240" aria-label="Deine Frage">
+      <button class="rb" id="send" aria-label="Senden"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6l-.01 6.53L15 12 3.39 13.87z"/></svg></button>
+    </form>
+    <p class="hint" id="hint">Alle Antworten sind fest eingebaut und kindgerecht. Es geht nichts ins Internet. Bei ernsten Fragen lieber Mama, Papa oder eine erwachsene Person fragen.</p>
+  </div>
+</div>
+</div>
+
+<script src="brain.js"></script>
+<script>
+{
+const DK='#2b2140';
+const COLORS=[
+ {n:'Himbeere',a:'#ff6b9a',b:'#d63a6e',l:'#ffd0df'},{n:'Mandarine',a:'#ffa24a',b:'#e0701a',l:'#ffe3c4'},
+ {n:'Sonne',a:'#ffd54a',b:'#e5a50c',l:'#fff4c9'},{n:'Minze',a:'#4fdba5',b:'#1fa673',l:'#d2f7e8'},
+ {n:'Himmel',a:'#5ec8f5',b:'#228fca',l:'#d5f1fd'},{n:'Flieder',a:'#a98bf5',b:'#7354d6',l:'#e6ddff'},
+ {n:'Koralle',a:'#ff8270',b:'#df4e3b',l:'#ffd9d2'},{n:'Schoko',a:'#b8835c',b:'#7d4e30',l:'#f0dccb'}];
+const SHAPES=[['blob','Knuddel'],['bear','Bär'],['cat','Katze'],['bunny','Hase'],['dino','Dino'],['monster','Monster']];
+const EYES=[['round','Kuller'],['sparkle','Glitzer'],['happy','Fröhlich'],['sleepy','Schläfrig']];
+const MOUTHS=[['smile','Lächeln'],['open','Lachen'],['tooth','Zähnchen'],['cat','Schnute']];
+const ACCS=[['none','Nichts'],['crown','Krone'],['bow','Schleife'],['party','Partyhut'],['glasses','Brille'],['phones','Kopfhörer'],['flower','Blume']];
+const CARS=[['','Kein Auto',''],['#ff4b4b','Rot','#c92a2a'],['#3a8dff','Blau','#1f62c4'],['#ffc83a','Gelb','#d99a0a'],['#36c98a','Grün','#1f9a65'],['#ff6fb5','Pink','#d1408a']];
+const PATS=[['none','Glatt'],['spots','Punkte'],['stripes','Streifen']];
+const PERS=[['Lustig','witzig und albern, macht gern kleine Späße und Wortspiele'],['Lieb','sanft, geduldig, herzlich und tröstend'],['Schlau','neugierig, erklärt Dinge einfach mit staunenswerten Fakten'],['Abenteuer','mutig und abenteuerlustig, erzählt gern von Entdeckungen']];
+const VOICES=[['a','Weich',1.25,1],['b','Luftig',1.5,1.05],['c','Hell',1.9,1.1],['d','Brummig',.6,.92]];
+const NAMES=['Fluffi','Pumpel','Kiki','Momo','Bruno','Lulu','Tapsi','Wuschel','Pipa','Knorri'];
+const DEF={name:'Fluffi',shape:1,color:4,eyes:1,mouth:0,acc:5,pat:1,pers:0,voice:0,car:0};
+let cfg={...DEF};
+try{const s=JSON.parse(localStorage.getItem('mask-cfg')||'null');if(s)cfg={...DEF,...s}}catch(e){}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function ears(s,C,p){
+ const G=`url(#${p}g)`;
+ if(s==='bear')return `<circle cx="88" cy="98" r="30" fill="${G}"/><circle cx="212" cy="98" r="30" fill="${G}"/><circle cx="88" cy="98" r="15" fill="${C.l}"/><circle cx="212" cy="98" r="15" fill="${C.l}"/>`;
+ if(s==='cat')return `<g stroke="${C.a}" stroke-width="10" stroke-linejoin="round"><path d="M72 130 L84 42 L140 92Z" fill="${G}"/><path d="M228 130 L216 42 L160 92Z" fill="${G}"/></g><path d="M90 112 L94 68 L124 95Z" fill="${C.l}"/><path d="M210 112 L206 68 L176 95Z" fill="${C.l}"/>`;
+ if(s==='bunny')return `<g transform="rotate(-10 115 110)"><ellipse cx="115" cy="52" rx="22" ry="58" fill="${G}"/><ellipse cx="115" cy="56" rx="10" ry="40" fill="${C.l}"/></g><g class="wig"><g transform="rotate(12 185 110)"><ellipse cx="185" cy="52" rx="22" ry="58" fill="${G}"/><ellipse cx="185" cy="56" rx="10" ry="40" fill="${C.l}"/></g></g>`;
+ if(s==='dino'){let o='';for(const x of [92,120,150,180,208]){const y=175-100*Math.sqrt(Math.max(0,1-((x-150)/95)**2));o+=`<path d="M${x-15} ${y+12} L${x} ${y-24} L${x+15} ${y+12}Z" fill="${C.b}" stroke="${C.b}" stroke-width="6" stroke-linejoin="round"/>`}return o}
+ if(s==='monster')return `<path d="M100 102 Q76 62 94 34 Q104 70 126 90Z" fill="#fff4dc" stroke="#e8d3a8" stroke-width="3"/><path d="M200 102 Q224 62 206 34 Q196 70 174 90Z" fill="#fff4dc" stroke="#e8d3a8" stroke-width="3"/>`;
+ return `<g class="wig"><path d="M150 80 Q144 52 162 36" stroke="${C.b}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="163" cy="33" r="11" fill="${C.a}"/><circle cx="159" cy="29" r="3.5" fill="#fff" opacity=".8"/></g>`;
+}
+function eyes(t,C){
+ let o='';
+ for(const x of [118,182]){
+  if(t==='round')o+=`<circle cx="${x}" cy="150" r="18" fill="#fff"/><g class="pup"><circle cx="${x+2}" cy="152" r="10" fill="${DK}"/><circle cx="${x+5}" cy="147" r="4" fill="#fff"/></g>`;
+  else if(t==='sparkle')o+=`<ellipse cx="${x}" cy="150" rx="19" ry="21" fill="#fff"/><g class="pup"><ellipse cx="${x+1}" cy="152" rx="14" ry="16" fill="${DK}"/><ellipse cx="${x+1}" cy="158" rx="9" ry="7" fill="${C.b}" opacity=".7"/><circle cx="${x+6}" cy="145" r="5.5" fill="#fff"/><circle cx="${x-4}" cy="160" r="2.5" fill="#fff"/></g>`;
+  else if(t==='happy')o+=`<path d="M${x-15} 156 Q${x} 136 ${x+15} 156" stroke="${DK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  else o+=`<circle cx="${x}" cy="152" r="17" fill="#fff"/><g class="pup"><circle cx="${x+1}" cy="157" r="9" fill="${DK}"/><circle cx="${x+4}" cy="154" r="3" fill="#fff"/></g><path d="M${x-19} 151 A19 19 0 0 1 ${x+19} 151Z" fill="${C.a}"/><path d="M${x-18} 151 H${x+18}" stroke="${DK}" stroke-width="4" stroke-linecap="round"/>`;
+ }
+ return o;
+}
+function mouth(t){
+ if(t==='open')return `<path d="M126 190 Q150 228 174 190Z" fill="#5a1f3a" stroke="#5a1f3a" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="209" rx="11" ry="6" fill="#ff7a9a"/>`;
+ if(t==='tooth')return `<path d="M128 192 Q150 220 172 192Z" fill="#5a1f3a" stroke="#5a1f3a" stroke-width="4" stroke-linejoin="round"/><rect x="144" y="191" width="12" height="10" rx="3" fill="#fff"/>`;
+ if(t==='cat')return `<path d="M130 194 Q140 206 150 194 Q160 206 170 194" stroke="${DK}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="186" rx="6" ry="4" fill="${DK}"/>`;
+ return `<path d="M128 192 Q150 214 172 192" stroke="${DK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+}
+function acc(t){
+ if(t==='crown')return `<g transform="translate(0 4)"><path d="M114 86 L118 48 L134 66 L150 38 L166 66 L182 48 L186 86Z" fill="#ffcf33" stroke="#e0a100" stroke-width="4" stroke-linejoin="round"/><circle cx="150" cy="72" r="6" fill="#ff4f8b"/><circle cx="128" cy="76" r="4" fill="#4cc9f0"/><circle cx="172" cy="76" r="4" fill="#4cc9f0"/></g>`;
+ if(t==='bow')return `<g transform="translate(196 92) rotate(18)"><path d="M0 0 L-30 -18 L-30 18Z" fill="#ff4f8b" stroke="#d92c6a" stroke-width="4" stroke-linejoin="round"/><path d="M0 0 L30 -18 L30 18Z" fill="#ff4f8b" stroke="#d92c6a" stroke-width="4" stroke-linejoin="round"/><circle r="9" fill="#ff7aa8" stroke="#d92c6a" stroke-width="4"/></g>`;
+ if(t==='party')return `<g transform="rotate(-12 150 80)"><path d="M124 84 L150 14 L176 84Z" fill="#4cc9f0"/><path d="M133 60 L167 60 L171 72 L129 72Z M141 38 L159 38 L162 46 L138 46Z" fill="#ffcf33"/><circle cx="150" cy="14" r="11" fill="#ff4f8b"/></g>`;
+ if(t==='glasses')return `<g fill="#ffffff22" stroke="${DK}" stroke-width="6"><circle cx="118" cy="151" r="24"/><circle cx="182" cy="151" r="24"/></g><path d="M142 148 Q150 142 158 148" stroke="${DK}" stroke-width="6" fill="none"/>`;
+ if(t==='phones')return `<path d="M66 168 A86 92 0 0 1 234 168" stroke="${DK}" stroke-width="11" fill="none" stroke-linecap="round"/><rect x="46" y="140" width="30" height="52" rx="14" fill="#ff4f8b" stroke="${DK}" stroke-width="4"/><rect x="224" y="140" width="30" height="52" rx="14" fill="#ff4f8b" stroke="${DK}" stroke-width="4"/>`;
+ if(t==='flower')return `<g transform="translate(198 86)" class="wig">${[0,72,144,216,288].map(a=>`<ellipse rx="11" ry="17" cy="-15" fill="#fff" stroke="#ffd0df" stroke-width="2" transform="rotate(${a})"/>`).join('')}<circle r="10" fill="#ffcf33"/></g>`;
+ return '';
+}
+function pat(t,C,p){
+ if(t==='spots')return `<g clip-path="url(#${p}c)" fill="${C.b}" opacity=".3"><circle cx="84" cy="138" r="14"/><circle cx="222" cy="126" r="10"/><circle cx="72" cy="232" r="18"/><circle cx="230" cy="228" r="13"/><circle cx="150" cy="96" r="9"/><circle cx="208" cy="262" r="8"/></g>`;
+ if(t==='stripes')return `<g clip-path="url(#${p}c)" fill="${C.b}" opacity=".26"><path d="M40 92 Q150 70 260 92 V106 Q150 84 40 106Z M40 120 Q150 98 260 120 V132 Q150 110 40 132Z M40 238 Q150 216 260 238 V252 Q150 230 40 252Z"/></g>`;
+ return '';
+}
+function car(i){
+ if(!i)return '';const [a,,d]=CARS[i];
+ const wh=x=>`<g class="wheel"><circle cx="${x}" cy="274" r="24" fill="${DK}"/><circle cx="${x}" cy="274" r="11" fill="#dfe3ec"/><path d="M${x-10} 274 H${x+10} M${x} 264 V284" stroke="#9aa1b5" stroke-width="4" stroke-linecap="round"/></g>`;
+ return `<g><path d="M232 224 Q238 196 222 184" stroke="${d}" stroke-width="5" fill="#bfe9ff88" stroke-linecap="round"/>
+ <path d="M24 238 Q24 222 42 222 H244 Q270 222 276 246 L278 260 Q278 274 264 274 H38 Q24 274 24 260Z" fill="${a}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M44 230 H236" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+ <rect x="40" y="246" width="226" height="7" rx="3.5" fill="#fff" opacity=".7"/>
+ <path d="M150 226 V270" stroke="${d}" stroke-width="3"/><rect x="158" y="232" width="18" height="6" rx="3" fill="${d}"/>
+ <ellipse cx="272" cy="238" rx="6" ry="9" fill="#fff6b0" stroke="${d}" stroke-width="2"/><rect x="22" y="232" width="8" height="14" rx="3" fill="#ff3d3d"/>
+ ${wh(80)}${wh(218)}</g>`;
+}
+function mascot(c,p){
+ const C=COLORS[c.color],G=`url(#${p}g)`,K=c.car||0;
+ return `<svg viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="${p}g" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="${C.l}"/><stop offset=".42" stop-color="${C.a}"/><stop offset="1" stop-color="${C.b}"/></radialGradient><clipPath id="${p}c"><ellipse cx="150" cy="175" rx="95" ry="100"/></clipPath></defs>
+ <ellipse class="shadow" cx="150" cy="${K?298:290}" rx="${K?130:82}" ry="10" fill="#1b1430" opacity=".2"/>
+ <g class="m-all"><g class="bod">
+ ${ears(SHAPES[c.shape][0],C,p)}
+ <g class="armL"><ellipse cx="62" cy="200" rx="17" ry="30" fill="${G}" transform="rotate(28 62 200)"/></g>
+ <g class="armR"><ellipse cx="238" cy="200" rx="17" ry="30" fill="${G}" transform="rotate(-28 238 200)"/></g>
+ ${K?'':`<ellipse cx="115" cy="272" rx="27" ry="15" fill="${C.b}"/><ellipse cx="185" cy="272" rx="27" ry="15" fill="${C.b}"/>`}
+ <ellipse cx="150" cy="175" rx="95" ry="100" fill="${G}"/>
+ ${pat(PATS[c.pat][0],C,p)}
+ <ellipse cx="150" cy="222" rx="54" ry="44" fill="${C.l}" opacity=".85"/>
+ <ellipse cx="118" cy="104" rx="26" ry="12" fill="#fff" opacity=".35" transform="rotate(-20 118 104)"/>
+ <ellipse cx="98" cy="184" rx="14" ry="8" fill="#ff5c8f" opacity=".42"/><ellipse cx="202" cy="184" rx="14" ry="8" fill="#ff5c8f" opacity=".42"/>
+ <g class="eyes">${eyes(EYES[c.eyes][0],C)}</g>
+ <g class="mouth">${mouth(MOUTHS[c.mouth][0])}</g>
+ <g class="talkm"><ellipse cx="150" cy="200" rx="15" ry="13" fill="#5a1f3a"/><ellipse cx="150" cy="207" rx="9" ry="5" fill="#ff7a9a"/></g>
+ ${acc(ACCS[c.acc][0])}
+ ${car(K)}
+ </g></g></svg>`;
+}
+
+/* Himmel */
+(()=>{let h='';for(let i=0;i<4;i++)h+=`<div class="cloud" style="top:${14+i*13}%;width:${70+i*14}px;animation-duration:${38+i*11}s;animation-delay:-${i*13}s"></div>`;
+ for(let i=0;i<26;i++)h+=`<div class="star" style="left:${Math.random()*100}%;top:${Math.random()*60}%;animation-delay:${Math.random()*2.6}s"></div>`;$('sky').innerHTML=h})();
+
+const mas=$('mas'),stage=$('stage'),bubble=$('bubble');
+function save(){try{localStorage.setItem('mask-cfg',JSON.stringify(cfg))}catch(e){}}
+function drawMain(anim){mas.innerHTML=mascot(cfg,'m');if(anim){mas.classList.remove('pop');void mas.offsetWidth;mas.classList.add('pop')}}
+function optRow(el,key,list){
+ el.innerHTML=list.map((o,i)=>`<button class="opt" data-k="${key}" data-i="${i}" aria-pressed="${cfg[key]===i}">${mascot({...cfg,[key]:i},'t'+key+i)}<span>${esc(o[1])}</span></button>`).join('');
+}
+function drawOpts(){
+ optRow($('gShape'),'shape',SHAPES);optRow($('gEyes'),'eyes',EYES);optRow($('gMouth'),'mouth',MOUTHS);optRow($('gAcc'),'acc',ACCS);optRow($('gPat'),'pat',PATS);optRow($('gCar'),'car',CARS);$('go').hidden=!cfg.car;
+ $('gColor').innerHTML=COLORS.map((c,i)=>`<button class="sw" data-k="color" data-i="${i}" aria-label="${c.n}" aria-pressed="${cfg.color===i}" style="background:radial-gradient(circle at 35% 30%,${c.l},${c.a} 45%,${c.b})"></button>`).join('');
+ $('gPers').innerHTML=PERS.map((p,i)=>`<button class="chip" data-k="pers" data-i="${i}" aria-pressed="${cfg.pers===i}">${p[0]}</button>`).join('');
+ $('gVoice').innerHTML=VOICES.map((v,i)=>`<button class="chip" data-k="voice" data-i="${i}" aria-pressed="${cfg.voice===i}">${v[1]}</button>`).join('');
+}
+function nameTitle(){$('title').firstChild.textContent=(cfg.name||'Maskottchen')+' ';}
+function update(anim=true){drawMain(anim);drawOpts();nameTitle();save()}
+$('nm').value=cfg.name;
+update(false);
+$('pB').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,i=+b.dataset.i;const sc=b.parentElement.scrollLeft;cfg[k]=i;update();
+ const row=document.querySelector(`[data-k="${k}"]`)?.parentElement;if(row)row.scrollLeft=sc;
+ burst(6);if(k==='car'&&i)say('Tüt tüt! Mein eigenes Auto!',true);if(k==='voice')say(`So klinge ich jetzt. Gefällt dir das?`,true)});
+$('nm').addEventListener('input',e=>{cfg.name=e.target.value.trim();nameTitle();save()});
+$('rnd').addEventListener('click',()=>{const r=n=>Math.floor(Math.random()*n);
+ cfg={...cfg,shape:r(SHAPES.length),color:r(COLORS.length),eyes:r(EYES.length),mouth:r(MOUTHS.length),acc:r(ACCS.length),pat:r(PATS.length),pers:r(PERS.length)};
+ if(!cfg.name||NAMES.includes(cfg.name)){cfg.name=NAMES[r(NAMES.length)];$('nm').value=cfg.name}
+ update();jump()});
+
+/* Tabs */
+function tab(r){$('tB').setAttribute('aria-selected',!r);$('tR').setAttribute('aria-selected',r);$('pB').hidden=r;$('pR').hidden=!r}
+$('tB').onclick=()=>tab(false);$('tR').onclick=()=>tab(true);
+
+/* Augen folgen dem Finger */
+stage.addEventListener('pointermove',e=>{const r=mas.getBoundingClientRect();const dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height*.5))/r.height;
+ mas.style.setProperty('--px',Math.max(-4,Math.min(4,dx*9))+'px');mas.style.setProperty('--py',Math.max(-3,Math.min(4,dy*8))+'px')});
+
+/* Hüpfen und Funkeln */
+function burst(n=12){const r=mas.getBoundingClientRect(),s=stage.getBoundingClientRect();const cols=['#ffcf33','#ff4f8b','#4cc9f0','#7ee08a','#fff'];
+ for(let i=0;i<n;i++){const d=document.createElement('div');d.className='spark';const a=Math.random()*Math.PI*2,dist=80+Math.random()*90;
+  d.style.left=(r.left-s.left+r.width/2-11)+'px';d.style.top=(r.top-s.top+r.height*.45)+'px';d.style.setProperty('--dx',Math.cos(a)*dist+'px');d.style.setProperty('--dy',Math.sin(a)*dist-40+'px');
+  d.innerHTML=`<svg viewBox="0 0 24 24"><path d="M12 0 L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z" fill="${cols[i%cols.length]}"/></svg>`;stage.appendChild(d);setTimeout(()=>d.remove(),950)}}
+function jump(){mas.classList.remove('jump');void mas.offsetWidth;mas.classList.add('jump');burst(14)}
+mas.addEventListener('animationend',e=>{if(e.animationName==='jump')mas.classList.remove('jump')});
+const TICKLE=['Hihi, das kitzelt!','Juhuu!','Nochmal, nochmal!','Hui, ich kann fliegen!','Hops!','Du bist toll!'];
+const HONK=['Tüt tüt!','Brumm brumm!','Mit mir fährt keiner zu schnell!','Anschnallen nicht vergessen!'];
+function drive(silent){if(mas.classList.contains('driving'))return;mas.classList.add('driving');
+ const s=stage.getBoundingClientRect();let n=0;const iv=setInterval(()=>{const r=mas.getBoundingClientRect();const p=document.createElement('div');p.className='puff';p.style.left=(r.left-s.left+r.width*.06)+'px';p.style.top=(r.top-s.top+r.height*.76)+'px';stage.appendChild(p);setTimeout(()=>p.remove(),950);if(++n>14)clearInterval(iv)},220);
+ if(!silent)say(HONK[Math.floor(Math.random()*2)]+' Los geht es!')}
+mas.addEventListener('animationend',e=>{if(e.animationName==='drive')mas.classList.remove('driving')});
+$('go').addEventListener('click',()=>drive());
+function poke(){if(cfg.car&&Math.random()<.5){jump();say(HONK[Math.floor(Math.random()*HONK.length)],true);return}jump();say(TICKLE[Math.floor(Math.random()*TICKLE.length)],true)}
+mas.addEventListener('click',poke);mas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}});
+
+
+/* Tanzen */
+function dance(){let k=0;const go=()=>{jump();if(++k<3)setTimeout(go,650)};go()}
+
+/* Sprechen mit der Stimme des Geräts */
+let bubT,speakId=0,deVoice=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));
+  deVoice=vs.find(v=>/anna|petra|helena|marlene|vicki|katja|google deutsch/i.test(v.name))||vs.find(v=>v.localService)||vs[0]||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let unlocked=false;
+function unlock(){if(unlocked||!('speechSynthesis' in window))return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('pointerdown',unlock,{once:true});
+function showBubble(text,thinking){clearTimeout(bubT);bubble.classList.remove('hide');if(thinking){bubble.innerHTML='<span class="dots"><span></span><span></span><span></span></span>'}else bubble.textContent=text}
+function hideLater(ms){clearTimeout(bubT);bubT=setTimeout(()=>bubble.classList.add('hide'),ms)}
+function talking(on){mas.classList.toggle('talking',on)}
+async function say(text){
+  const id=++speakId;showBubble(text);talking(true);
+  const V=VOICES[cfg.voice];
+  try{
+    if('speechSynthesis' in window){
+      await new Promise(res=>{
+        speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(text.replace(/Hihi|Hehe|Haha/g,m=>m+'.'));
+        u.lang='de-DE';if(deVoice)u.voice=deVoice;u.pitch=V[2];u.rate=V[3];
+        u.onend=u.onerror=res;
+        setTimeout(()=>speechSynthesis.speak(u),60);
+        setTimeout(res,text.length*110+4000);
+      });
+    }else await new Promise(r=>setTimeout(r,Math.min(9000,text.length*55)));
+  }catch(e){}
+  if(id===speakId){talking(false);hideLater(6000)}
+}
+function stopSpeaking(){speakId++;try{speechSynthesis.cancel()}catch(e){}talking(false)}
+
+/* Reden */
+const QUICK=['Witz','Rätsel','Quiz','Zahlen raten','Geschichte','Märchen','Wie macht die Kuh?','Erzähl was über Pinguine','Zungenbrecher','Sing ein Lied','Was ist 7 plus 5?','Zähl bis 10','Wie lange noch bis Weihnachten?','Warum ist der Himmel blau?','Tanz mal!','Was kannst du?'];
+$('quick').innerHTML=QUICK.map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');
+$('quick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(b.textContent)});
+let busy=false;
+function addMsg(who,text){$('empty')?.remove();const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('log').appendChild(d);$('log').scrollTop=1e6;return d}
+function ctx(){return {name:cfg.name||'Fluffi',tier:SHAPES[cfg.shape][1],farbe:COLORS[cfg.color].n,pers:cfg.pers,car:cfg.car,carFarbe:cfg.car?CARS[cfg.car][1].toLowerCase():''}}
+async function ask(q){
+  q=q.trim();if(!q||busy)return;busy=true;$('q').value='';
+  stopSpeaking();addMsg('k',q);
+  showBubble('',true);
+  await new Promise(r=>setTimeout(r,450+Math.random()*450));
+  let r;try{r=MascotBrain.reply(q,ctx())}catch(e){r={text:'Hoppla, da hat sich mein Kopf verknotet. Frag mich nochmal!'}}
+  addMsg('m',r.text);busy=false;
+  if(r.action==='jump')jump();else if(r.action==='dance')dance();else if(r.action==='drive'&&cfg.car)drive(true);
+  say(r.text);
+}
+$('askF').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
+$('hello').addEventListener('click',()=>{jump();const t=MascotBrain.greet(ctx());addMsg('m',t);say(t)});
+
+/* Mikrofon (Safari und Chrome) */
+(()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return;
+  const mic=$('mic');mic.hidden=false;
+  let rec=null,on=false,finalText='';
+  mic.addEventListener('click',()=>{
+    unlock();
+    if(on&&rec){rec.stop();return}
+    stopSpeaking();
+    rec=new SR();rec.lang='de-DE';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    finalText='';$('q').value='';
+    rec.onstart=()=>{on=true;mic.classList.add('on');showBubble('Ich höre zu…')};
+    rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t+' ';else interim+=t}$('q').value=(finalText+interim).trim()};
+    rec.onerror=e=>{on=false;mic.classList.remove('on');
+      if(e.error==='not-allowed'||e.error==='service-not-allowed'){showBubble('Ich darf das Mikrofon noch nicht benutzen. Bitte in den Einstellungen erlauben, oder tippe deine Frage.');hideLater(7000)}
+      else if(e.error==='no-speech'){showBubble('Ich habe nichts gehört. Tipp nochmal auf das Mikrofon!');hideLater(4000)}};
+    rec.onend=()=>{on=false;mic.classList.remove('on');const t=$('q').value.trim();if(t)ask(t);else bubble.classList.add('hide')};
+    try{rec.start()}catch(e){on=false}
+  });
+})();
+
+/* Offline-Modus */
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
