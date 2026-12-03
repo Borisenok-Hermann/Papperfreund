@@ -1,0 +1,12 @@
+Eingebaute Stimme in Plapperfreund – verwendete Fremdkomponenten
+
+kerstin.onnx / kerstin.json
+  Piper-Stimme "de-kerstin-low" (rhasspy/piper, Release v0.0.2)
+  Trainingsdaten: rhasspy/dataset-voice-kerstin – Lizenz CC0 (gemeinfrei)
+
+ort.wasm.min.js, ort-wasm-simd.wasm, ort-wasm.wasm
+  ONNX Runtime Web 1.18.0 – Microsoft – MIT-Lizenz
+
+piper_phonemize.js / .wasm / .data
+  @diffusionstudio/piper-wasm 1.0.0 (MIT), basiert auf rhasspy/piper-phonemize (MIT)
+  enthält eSpeak NG Sprachdaten – GPL-3.0 – Quelltext: https://github.com/espeak-ng/espeak-ng
