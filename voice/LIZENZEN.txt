@@ -1,8 +1,16 @@
-Eingebaute Stimme in Plapperfreund – verwendete Fremdkomponenten
+Eingebaute Stimmen in Plapperfreund – verwendete Fremdkomponenten
 
 kerstin.onnx / kerstin.json
   Piper-Stimme "de-kerstin-low" (rhasspy/piper, Release v0.0.2)
   Trainingsdaten: rhasspy/dataset-voice-kerstin – Lizenz CC0 (gemeinfrei)
+
+thorsten.onnx / thorsten.json
+  Piper-Stimme "de-thorsten-low" (rhasspy/piper, Release v0.0.2)
+  Trainingsdaten: Thorsten-Voice (Thorsten Müller) – Lizenz CC0 (gemeinfrei)
+
+ramona.onnx / ramona.json
+  Piper-Stimme "de-ramona-low" (rhasspy/piper, Release v0.0.2)
+  Trainingsdaten: M-AILABS Speech Dataset (https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/) – Lizenz siehe dort
 
 ort.wasm.min.js, ort-wasm-simd.wasm, ort-wasm.wasm
   ONNX Runtime Web 1.18.0 – Microsoft – MIT-Lizenz
