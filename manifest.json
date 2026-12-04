@@ -1,7 +1,7 @@
 {
-  "name": "Plapperfreund",
-  "short_name": "Plapperfreund",
-  "description": "Bastel dir ein Maskottchen, das mit dir spricht.",
+  "name": "Toonis",
+  "short_name": "Toonis",
+  "description": "Dein Zeichentrick-Freund, der mit dir spricht und spielt.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
