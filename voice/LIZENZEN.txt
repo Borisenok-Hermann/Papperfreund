@@ -20,3 +20,5 @@ piper_phonemize.js / .wasm / .data
   enthält eSpeak NG Sprachdaten – GPL-3.0 – Quelltext: https://github.com/espeak-ng/espeak-ng
 
 pico.js / facefinder (Gesichtserkennung im Foto-Zauber): MIT-Lizenz, Nenad Markus, https://github.com/nenadmarkus/picojs
+
+three.js (3D-Darstellung): MIT-Lizenz, three.js authors, https://threejs.org
