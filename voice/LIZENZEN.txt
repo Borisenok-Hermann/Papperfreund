@@ -18,3 +18,5 @@ ort.wasm.min.js, ort-wasm-simd.wasm, ort-wasm.wasm
 piper_phonemize.js / .wasm / .data
   @diffusionstudio/piper-wasm 1.0.0 (MIT), basiert auf rhasspy/piper-phonemize (MIT)
   enthält eSpeak NG Sprachdaten – GPL-3.0 – Quelltext: https://github.com/espeak-ng/espeak-ng
+
+pico.js / facefinder (Gesichtserkennung im Foto-Zauber): MIT-Lizenz, Nenad Markus, https://github.com/nenadmarkus/picojs
